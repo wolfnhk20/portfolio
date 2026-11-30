@@ -4,7 +4,7 @@ Guidance for Claude Code (claude.ai/code) when working with code in this reposit
 
 ## Project Overview
 
-**Ayush Kulal Portfolio** — single-page personal portfolio, configured for GitHub Pages deployment (`.github/workflows/deploy.yml`). Vite + React 18 + TypeScript + Tailwind, with a hand-written CSS design system. No backend: the contact form posts through EmailJS.
+**Ayush Kulal Portfolio** — single-page personal portfolio, deployed to Vercel at `ayush.anchorlit.in` with a serverless Hybrid RAG + LLM endpoint at `/api/ask` (and GitHub Pages fallback workflow). Vite + React 18 + TypeScript + Tailwind, with a hand-written CSS design system. Contact form posts through EmailJS.
 
 The site is a "signal studio": citron paper, cobalt blue, a procedural canvas sculpture in the hero, and scroll-driven typography.
 
