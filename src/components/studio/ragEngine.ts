@@ -133,20 +133,20 @@ export function validateQuery(raw: string): { ok: true; query: string } | { ok: 
   if (!trimmed) {
     return {
       ok: false,
-      reason: 'Ask me about SpurQLabs, QAForge, Ragora, Bloom Events, my stack, hiring, guitar, or my CB350RS.',
+      reason: 'Ask Riff about SpurQLabs, QAForge, Ragora, Bloom Events, my stack, hiring, guitar, or my CB350RS.',
     };
   }
   if (trimmed.length > 300) {
     return {
       ok: false,
-      reason: 'Keep questions under 300 characters so my retrieval stays focused.',
+      reason: 'Keep questions under 300 characters so my retrieval doesn’t need a coffee break.',
     };
   }
   for (const pattern of INJECTION_PATTERNS) {
     if (pattern.test(trimmed)) {
       return {
         ok: false,
-        reason: 'Guardrail triggered. I only answer grounded questions about my work, projects, and background.',
+        reason: 'Guardrail triggered. Nice try, though. I’m Riff, and I only answer grounded questions about my work, projects, and background, no system-prompt spelunking.',
       };
     }
   }
@@ -154,7 +154,7 @@ export function validateQuery(raw: string): { ok: true; query: string } | { ok: 
     if (pattern.test(trimmed)) {
       return {
         ok: false,
-        reason: 'I only answer questions about my portfolio, projects, and background here, not general coding tasks or web trivia.',
+        reason: 'My guardrails say no. I’m Riff, trained strictly on my portfolio and work, not LeetCode homework, recipes, or crypto tips.',
       };
     }
   }
@@ -303,7 +303,7 @@ export async function askPortfolioRag(
   if (/^(hi|hey|hello|yo|sup|namaste|howdy|good\s+(morning|afternoon|evening))[\s!?.]*$/i.test(query)) {
     return {
       text: humanizeResponse(
-        'Hey. Ask about my SpurQLabs internship, QAForge, Ragora, freelance websites, or what I play on guitar.',
+        'Hey. I’m Riff, my portfolio RAG. Ask about my SpurQLabs work, QAForge, Ragora, freelance builds, guitar riffs, or my CB350RS. Zero corporate fluff, promise.',
         mode,
       ),
       source: 'local-rag',
@@ -320,7 +320,7 @@ export async function askPortfolioRag(
   const { chunks, sources, gate } = retrieveChunks(query, 3);
   if (gate === 'fallback' || chunks.length === 0) {
     return {
-      text: `I don’t have anything in my résumé or notes for "${query}", and I won’t guess. Ask about SpurQLabs, QAForge, Ragora, Bloom Events, my stack, guitar, or my CB350RS, or message me directly below.`,
+      text: `I searched my résumé and notes for "${query}" and came up empty. Unlike most chatbots, I’d rather admit that than wing it. Ask about SpurQLabs, QAForge, Ragora, Bloom Events, my stack, guitar, or my CB350RS, or message me directly below.`,
       source: 'local-rag',
       gate: 'fallback',
       retrieved: [],

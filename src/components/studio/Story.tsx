@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { RotateCw } from "lucide-react";
+import { ArrowDown, RotateCw } from "lucide-react";
 import { asset } from "@/lib/asset";
 import { guitarStrings, playGuitarNote, type AmpTone } from "./guitarAudio";
 import SkillOrbit3D from "./SkillOrbit3D";
@@ -207,8 +207,8 @@ export default function Story({
           <div className="story-about-copy">
             <p className="story-section-label">A bit about me</p>
             <h2 id="story-about-title" data-reveal="rise" data-scroll3d="heading">I like knowing<br />how things<br />work.</h2>
-            <div className="story-about-body">
-              <p>I’m Ayush, a software engineer in Pune. I like tracing how data moves through an application, how AI agents make decisions, and how the pieces of a system hold together.</p>
+            <div className="story-about-body" data-reveal="slide-left">
+              <p>I’m Ayush, a software engineer in Pune. I like tracing how data moves through an app, why an AI agent made a weird decision at 2 AM, and how the pieces of a system actually hold together.</p>
               <p>At SpurQLabs, I built agents for performance testing, multi-tenant retrieval, and incident investigation. At Anchorlit, I delivered client websites and web apps from scoping through deployment and maintenance.</p>
               <p>I’m open to software engineering roles and select freelance web builds. If you’re hiring or planning a site, <a className="story-about-contact" href="#contact">let’s talk</a>.</p>
               {onOpenNotes && (
@@ -225,7 +225,7 @@ export default function Story({
               <div className={`story-portrait-card ${flipped ? "is-flipped" : ""}`}>
                 <div className="story-portrait-face story-portrait-front" aria-hidden={flipped}>
                   <div className="story-portrait-mat">
-                    <img src={asset("ayush-portrait.webp")} srcSet={`${asset("ayush-portrait-540.webp")} 540w, ${asset("ayush-portrait.webp")} 800w`} sizes="(max-width: 760px) 80vw, 300px" alt="Ayush Kulal standing outdoors under festive string lights" width="800" height="1000" loading="lazy" decoding="async" />
+                    <img src={asset("ayush-portrait.webp")} srcSet={`${asset("ayush-portrait-540.webp")} 540w, ${asset("ayush-portrait.webp")} 800w`} sizes="(max-width: 760px) 80vw, 300px" alt="Me standing outdoors under festive string lights" width="800" height="1000" loading="lazy" decoding="async" />
                     <button type="button" className="story-flip-btn" onClick={flipCard} tabIndex={flipped ? -1 : 0}>
                       <RotateCw size={13} aria-hidden="true" /> Flip card
                     </button>
@@ -244,7 +244,7 @@ export default function Story({
                       <div><dt>Degree</dt><dd>B.E. Computer Engg ’27</dd></div>
                       <div><dt>Focus</dt><dd>Backend &amp; AI Agents</dd></div>
                       <div><dt>Core</dt><dd>FastAPI · Spring Boot · pgvector</dd></div>
-                      <div><dt>Ride</dt><dd>Honda CB350RS</dd></div>
+                      <div><dt>Ride</dt><dd>Honda CB350RS (my therapy)</dd></div>
                       <div><dt>Sound</dt><dd>Blues · Rock · Metal guitar</dd></div>
                     </dl>
                     {onOpenNotes && (
@@ -264,11 +264,16 @@ export default function Story({
             <figcaption><span>Based in Pune, India</span><span>Engineer, guitarist, biker.</span></figcaption>
           </figure>
         </div>
+        <div className="wrap curiosity-row">
+          <a className="curiosity-cue curiosity-cue-light" href="#experience">
+            Flipped my card yet? Next: 3 roles in 30 seconds <ArrowDown size={14} aria-hidden="true" />
+          </a>
+        </div>
       </section>
 
       <section id="experience" className="story-experience wrap" aria-labelledby="story-experience-title">
-        <div className="story-section-intro" data-reveal="rise"><h2 id="story-experience-title" data-scroll3d="heading">Where I’ve<br />worked.</h2><p>Three roles across AI agents, client web apps, and Java APIs.</p></div>
-        <div className="story-roles">
+        <div className="story-section-intro" data-reveal="rise"><h2 id="story-experience-title" data-scroll3d="heading">Where I’ve<br />worked.</h2><p>Three roles across AI agents, client web apps, and making slow SQL stop crying.</p></div>
+        <div className="story-roles" data-reveal="stagger">
           {roles.map((role) => (
             <details key={role.company} className="story-role">
               <summary>
@@ -286,21 +291,26 @@ export default function Story({
             </details>
           ))}
         </div>
-        <div className="story-background">
+        <div className="story-background" data-reveal="stagger">
           <div><h3>My education</h3><p><strong>B.E. Computer Engineering</strong><br />AISSMS College of Engineering, Pune<br />2024–2027 <span aria-hidden="true">/</span> CGPA 8.5</p><p><strong>Diploma in Information Technology</strong><br />AISSMS Polytechnic, Pune<br />2021–2024 <span aria-hidden="true">/</span> 88.88%</p></div>
           <div><h3>A couple of proud moments.</h3><p><strong>1st among 240+ participants</strong><br />State TechCode War, 2023</p><p><strong>Recognition for EcoWatchAI</strong><br />Letter of recommendation from Pune Municipal Corporation.</p></div>
+        </div>
+        <div className="curiosity-row">
+          <a className="curiosity-cue" href="#skills">
+            Next up: spin my 3D tech orbit <ArrowDown size={14} aria-hidden="true" />
+          </a>
         </div>
       </section>
 
       <section id="skills" className="story-skills wrap" aria-labelledby="story-skills-title">
-        <div className="story-section-intro" data-reveal="rise"><h2 id="story-skills-title" data-scroll3d="heading">What I work with.</h2><p>Spin the 3D orbit or choose any tool below to see where I’ve used it.</p></div>
+        <div className="story-section-intro" data-reveal="rise"><h2 id="story-skills-title" data-scroll3d="heading">What I work with.</h2><p>Spin my 3D orbit or tap any tool below to see where I’ve actually shipped it (not just watched a 10-minute crash course).</p></div>
         <SkillOrbit3D
           paused={paused}
           selectedLabel={selectedSkill}
           onSelectLabel={setSelectedSkill}
           onExplore={() => onExplore?.("orbit")}
         />
-        <div className="story-skill-grid">{skillGroups.map((group) => (
+        <div className="story-skill-grid" data-reveal="stagger">{skillGroups.map((group) => (
           <div className="story-skill-group" key={group.title}><h3>{group.title}</h3><ul>{group.tools.map((tool) => {
             const target = skillLookup[tool];
             const isMatched = target && target === selectedSkill;
@@ -320,6 +330,11 @@ export default function Story({
             );
           })}</ul></div>
         ))}</div>
+        <div className="curiosity-row">
+          <a className="curiosity-cue" href="#music">
+            Still here? Plug into my browser guitar amp <ArrowDown size={14} aria-hidden="true" />
+          </a>
+        </div>
       </section>
 
       <section id="music" className="story-music" aria-labelledby="story-music-title">
@@ -327,14 +342,21 @@ export default function Story({
           <div className="story-music-copy">
             <p className="story-section-label">Off the clock</p>
             <h2 id="story-music-title" data-reveal="wipe" data-scroll3d="heading">Two wheels.<br />Six strings.</h2>
-            <p>Outside work, I ride my Honda CB350RS and play guitar.</p>
-            <p>I’m into blues, rock, and metal. I play rhythm and lead guitar with my college band, and run live sound for stage productions.</p>
+            <p>Outside work, I ride my Honda CB350RS before Pune traffic wakes up, and I play guitar.</p>
+            <p>I’m into blues, rock, and metal. I play rhythm and lead with my college band, and run live sound for stage shows, mostly hunting rogue mic feedback before the crowd winces.</p>
             <a className="story-music-link" href="https://www.instagram.com/ayush.strums/" target="_blank" rel="noopener noreferrer">Hear what I’m playing <span aria-hidden="true">↗</span><span className="sr-only"> (opens in a new tab)</span></a>
           </div>
           <div className="story-offscreen">
-            <figure className="story-ride" data-reveal="wipe" data-scroll3d="parallax-up"><img src={asset("ayush-cb350rs.webp")} srcSet={`${asset("ayush-cb350rs-540.webp")} 540w, ${asset("ayush-cb350rs.webp")} 900w`} sizes="(max-width: 760px) calc(100vw - 44px), (max-width: 1440px) calc(52vw - 67px), 682px" alt="Ayush on his black Honda CB350RS, wearing a helmet on a city street" width="900" height="1599" loading="lazy" decoding="async" /><figcaption><span>My other daily driver.</span><span>Honda CB350RS ↗</span></figcaption></figure>
-            <Strings onOpenAmp={onOpenAmp} onExplore={() => onExplore?.("guitar")} />
+            <figure className="story-ride" data-reveal="wipe" data-scroll3d="parallax-up"><img src={asset("ayush-cb350rs.webp")} srcSet={`${asset("ayush-cb350rs-540.webp")} 540w, ${asset("ayush-cb350rs.webp")} 900w`} sizes="(max-width: 760px) calc(100vw - 44px), (max-width: 1440px) calc(52vw - 67px), 682px" alt="Me on my black Honda CB350RS, wearing a helmet on a city street" width="900" height="1599" loading="lazy" decoding="async" /><figcaption><span>My other daily driver (zero merge conflicts).</span><span>Honda CB350RS ↗</span></figcaption></figure>
+            <div data-reveal="pop" data-scroll3d="float-tilt">
+              <Strings onOpenAmp={onOpenAmp} onExplore={() => onExplore?.("guitar")} />
+            </div>
           </div>
+        </div>
+        <div className="wrap curiosity-row">
+          <a className="curiosity-cue" href="#contact">
+            Final stop: say hi (confetti unlocked on send) <ArrowDown size={14} aria-hidden="true" />
+          </a>
         </div>
       </section>
     </>

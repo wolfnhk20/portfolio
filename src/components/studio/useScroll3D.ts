@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 
-type Scroll3DMode = 'card' | 'portrait' | 'heading' | 'parallax-up' | 'parallax-down';
+type Scroll3DMode = 'card' | 'portrait' | 'heading' | 'parallax-up' | 'parallax-down' | 'float-tilt';
 
 const clamp = (value: number, min: number, max: number) => Math.max(min, Math.min(max, value));
 
@@ -25,6 +25,12 @@ function computeTransform(mode: Scroll3DMode, p: number, scaleFactor: number): s
       const ty = (enter * 18 * s).toFixed(1);
       return `perspective(900px) rotateX(${rx}deg) translate3d(0, ${ty}px, 0)`;
     }
+    case 'float-tilt': {
+      const rx = (p * 6.5 * s).toFixed(2);
+      const ry = (-p * 4 * s).toFixed(2);
+      const ty = (p * 14 * s).toFixed(1);
+      return `perspective(1100px) rotateX(${rx}deg) rotateY(${ry}deg) translate3d(0, ${ty}px, 0)`;
+    }
     case 'parallax-up':
       return `translate3d(0, ${(p * 20 * s).toFixed(1)}px, 0)`;
     case 'parallax-down':
@@ -40,6 +46,7 @@ export function useScroll3D(paused: boolean) {
       for (const el of nodes) {
         el.style.transform = '';
         el.style.willChange = '';
+        el.style.removeProperty('--scroll-p');
       }
       return;
     }
@@ -53,7 +60,7 @@ export function useScroll3D(paused: boolean) {
       dirty = false;
       const vh = window.innerHeight || 900;
       const mobile = window.innerWidth <= 760;
-      const factor = mobile ? 0.45 : 1;
+      const factor = mobile ? 0.62 : 1;
 
       for (const el of nodes) {
         const mode = el.dataset.scroll3d as Scroll3DMode | undefined;
@@ -64,6 +71,7 @@ export function useScroll3D(paused: boolean) {
         const center = rect.top + rect.height / 2;
         const p = clamp((center - vh / 2) / (vh * 0.65), -1, 1);
         el.style.willChange = 'transform';
+        el.style.setProperty('--scroll-p', p.toFixed(3));
         el.style.transform = computeTransform(mode, p, factor);
       }
     };
@@ -88,6 +96,7 @@ export function useScroll3D(paused: boolean) {
       for (const el of nodes) {
         el.style.transform = '';
         el.style.willChange = '';
+        el.style.removeProperty('--scroll-p');
       }
     };
   }, [paused]);

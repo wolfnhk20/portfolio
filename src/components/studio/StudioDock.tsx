@@ -71,7 +71,7 @@ interface StudioDockProps {
 const toyChecklist: Array<{ id: StudioToy; label: string; selector: string }> = [
   { id: 'sculpture', label: '3D Hero Loop (drag or tap)', selector: '#top' },
   { id: 'project', label: 'Project Playgrounds', selector: '#projects' },
-  { id: 'polaroid', label: '3D Flip Polaroid', selector: '#about' },
+  { id: 'polaroid', label: '3D Flip Studio Card', selector: '#about' },
   { id: 'orbit', label: '3D Skill Orbit', selector: '#skills' },
   { id: 'guitar', label: 'Guitar Rig & Em Chord', selector: '#music' },
 ];
@@ -81,9 +81,9 @@ const hasLiveLlm = Boolean(import.meta.env.VITE_CHAT_API_URL?.trim());
 const initialMessage: ChatMessage = {
   id: 1,
   role: 'ayush',
-  text: "Hey, I’m Ayush. Pick a lens or ask me about my SpurQLabs work, QAForge, Ragora, freelance builds, guitar, or my CB350RS. Everything here comes straight from my résumé and notes.",
+  text: "Hey, I’m Riff, my personal RAG twin. I’m wired straight into my résumé, repos, and field notes, with tight guardrails so I don’t start inventing fake Stanford degrees. Ask me about SpurQLabs, QAForge, Ragora, freelance builds, guitar, or my CB350RS.",
   displayed:
-    "Hey, I’m Ayush. Pick a lens or ask me about my SpurQLabs work, QAForge, Ragora, freelance builds, guitar, or my CB350RS. Everything here comes straight from my résumé and notes.",
+    "Hey, I’m Riff, my personal RAG twin. I’m wired straight into my résumé, repos, and field notes, with tight guardrails so I don’t start inventing fake Stanford degrees. Ask me about SpurQLabs, QAForge, Ragora, freelance builds, guitar, or my CB350RS.",
 };
 
 export default function StudioDock({
@@ -467,7 +467,7 @@ export default function StudioDock({
           aria-modal="false"
           aria-label={
             activeApp === 'ask'
-              ? 'Ask Ayush interactive assistant'
+              ? 'Ask Riff interactive assistant'
               : activeApp === 'notes'
                 ? 'Ayush Field Notes'
                 : 'Signal Guitar Amp'
@@ -488,7 +488,7 @@ export default function StudioDock({
               <span className="sw-dot" aria-hidden="true" />
               <strong>
                 {activeApp === 'ask'
-                  ? 'Ask Ayush'
+                  ? 'Riff'
                   : activeApp === 'notes'
                     ? 'Field Notes'
                     : 'Signal Amp'}
@@ -496,8 +496,8 @@ export default function StudioDock({
               <span className="sw-subtitle">
                 {activeApp === 'ask'
                   ? liveLlmActive
-                    ? 'Live RAG + LLM · Guardrailed'
-                    : 'Hybrid RAG · Guardrailed'
+                    ? 'My RAG + LLM · Guardrailed'
+                    : 'My Hybrid RAG · Guardrailed'
                   : activeApp === 'notes'
                     ? `${fieldNotes.length} notes · Pune`
                     : 'Web Audio rig'}
@@ -618,7 +618,7 @@ export default function StudioDock({
                 })}
                 {thinking && (
                   <div className="sw-msg sw-msg-ayush">
-                    <div className="sw-bubble sw-thinking">Searching RAG…</div>
+                    <div className="sw-bubble sw-thinking">Riff is searching my RAG…</div>
                   </div>
                 )}
                 <div ref={feedEndRef} />
@@ -643,8 +643,8 @@ export default function StudioDock({
                   type="text"
                   value={draft}
                   onChange={(e) => setDraft(e.target.value)}
-                  placeholder="Ask about my SpurQLabs work, projects, hiring, guitar…"
-                  aria-label="Ask Ayush a question"
+                  placeholder="Ask Riff about SpurQLabs, projects, hiring, guitar…"
+                  aria-label="Ask Riff a question"
                   maxLength={200}
                 />
                 <button type="submit" aria-label="Send question" disabled={!draft.trim()}>
@@ -791,7 +791,7 @@ export default function StudioDock({
 
       {showAllToast && (
         <div className="dock-toast" role="status" aria-live="polite">
-          <span>5/5 Studio toys discovered — thanks for playing around.</span>
+          <span>5/5 Studio toys unlocked. Officially more thorough than most code reviews.</span>
           <button type="button" aria-label="Dismiss notification" onClick={() => setShowAllToast(false)}>
             <X size={13} aria-hidden="true" />
           </button>
@@ -834,7 +834,7 @@ export default function StudioDock({
           onClick={() => toggleApp('ask')}
         >
           <MessageSquareText size={16} aria-hidden="true" />
-          <span>Ask Ayush</span>
+          <span>Ask Riff</span>
           <kbd className="dock-kbd" aria-hidden="true">
             ⌘K
           </kbd>

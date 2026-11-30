@@ -32,7 +32,7 @@ export default function Opportunities({
           <h2>Let’s work<br />together.</h2>
         </div>
         <div className="opportunity-layout">
-          <div className="intent-options" role="group" aria-label="What brings you here?">
+          <div className="intent-options" data-reveal="stagger" role="group" aria-label="What brings you here?">
             <button type="button" aria-pressed={intent === 'hire'} onClick={() => setIntent('hire')}>
               <span>I’m hiring an engineer</span>
               <ArrowUpRight aria-hidden="true" />
@@ -42,7 +42,7 @@ export default function Opportunities({
               <ArrowUpRight aria-hidden="true" />
             </button>
           </div>
-          <div className="intent-content" key={intent} aria-live="polite">
+          <div className="intent-content" data-reveal="slide-right" key={intent} aria-live="polite">
             {intent === 'hire' ? (
               <>
                 <h3>Backend &amp; AI.<br />Hands-on experience.</h3>

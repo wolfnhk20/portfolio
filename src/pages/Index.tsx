@@ -335,7 +335,7 @@ export default function Index() {
                 <div className="hero-brief-grid">
                   <div>
                     <strong>Who</strong>
-                    <p>B.E. Comp Engg ’27 in Pune (8.5 CGPA). Focused on backend APIs and AI agent systems.</p>
+                    <p>B.E. Comp Engg ’27 in Pune (8.5 CGPA). I build backend APIs and AI agents that survive Monday morning.</p>
                   </div>
                   <div>
                     <strong>Latest · SpurQLabs</strong>
@@ -352,7 +352,7 @@ export default function Index() {
                 </div>
                 <div className="hero-brief-actions">
                   <button type="button" onClick={() => setActiveApp('ask')}>
-                    Ask my RAG AI
+                    Ask Riff (my RAG)
                   </button>
                   <a href="#contact">Jump to contact</a>
                 </div>
@@ -362,7 +362,9 @@ export default function Index() {
               <span>
                 <span className="local-dot" /> SpurQLabs AI Agent Intern · Open for roles &amp; projects
               </span>
-              <span>Projects, 3D skill orbit, notes &amp; guitar rig.</span>
+              <a className="hero-cue-link" href="#projects">
+                Next: simulate a commit audit &amp; break my RAG ↓
+              </a>
             </div>
           </div>
         </section>

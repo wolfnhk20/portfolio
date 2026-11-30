@@ -116,13 +116,13 @@ export default function Contact({
 
   return <section id="contact" className="studio-contact"><div className="wrap contact-wrap">
     <canvas ref={confettiRef} className="contact-confetti" aria-hidden="true" />
-    <div className="contact-heading"><span className="section-note">Hiring or planning a project?</span><h2 data-scroll3d="heading">Let’s talk<span>.</span></h2><ArrowUpRight aria-hidden="true" /></div>
-    <div className="contact-grid"><div className="contact-intro">
-      <p>If you’re hiring, tell me about the role. If you need a website or web app, tell me what you want to build.</p>
+    <div className="contact-heading"><span className="section-note">Hiring or planning a project?</span><h2 data-scroll3d="heading">Let’s talk<span>.</span></h2><ArrowUpRight data-scroll3d="parallax-down" aria-hidden="true" /></div>
+    <div className="contact-grid"><div className="contact-intro" data-reveal="slide-left">
+      <p>If you’re hiring, tell me about the role. If you need a website or web app, tell me what we’re building. No auto-responders, just me reading my inbox.</p>
       <div className="email-row"><a href="mailto:ayushkulal20@gmail.com">ayushkulal20@gmail.com</a><button className="icon-button" onClick={copy} aria-label={copied ? 'Email address copied' : 'Copy email address'}>{copied ? <Check size={18} /> : <Copy size={18} />}</button></div>
       <p className="copy-status" role="status">{copyFailed ? 'Select the email address to copy it, or click it to open your email app.' : copied ? 'Email address copied.' : ''}</p>
       <div className="contact-socials"><a href="https://github.com/wolfnhk20" target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={16} /></a><a href="https://www.linkedin.com/in/ayushkulal/" target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={16} /></a><a href={asset('resume_ayush.pdf')} target="_blank" rel="noreferrer">Résumé <ArrowUpRight size={16} /></a></div>
-    </div><form noValidate onSubmit={submit} className="contact-form" aria-label="Send Ayush a message" aria-busy={status === 'sending'}>
+    </div><form noValidate onSubmit={submit} className="contact-form" data-reveal="slide-right" aria-label="Send Ayush a message" aria-busy={status === 'sending'}>
       {projectHint && projectHint.length > 0 && (
         <div className="contact-hint-bar">
           <span>Selected: {projectHint.join(' · ')}</span>

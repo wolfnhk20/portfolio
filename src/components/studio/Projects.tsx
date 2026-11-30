@@ -129,10 +129,10 @@ const retrievalSamples = [
     fused: "RRF 0.88 · Pass",
   },
   {
-    query: "mars rover recipe",
-    vector: "0.18 semantic",
+    query: "recipe for a 10x engineer",
+    vector: "0.14 semantic",
     lexical: "0.02 exact match",
-    fused: "0.11 · Fallback",
+    fused: "0.09 · Blocked",
   },
 ];
 
@@ -227,7 +227,7 @@ export default function Projects({
       <div className="wrap">
         <div className="sp-section-intro">
           <h2 id="sp-heading" className="section-heading" data-reveal="rise" data-scroll3d="heading">Things I’ve built.</h2>
-          <p>Run the demos, inspect the code,<br />or test the retrieval and pricing flows.</p>
+          <p>Run the demos, inspect the code,<br />or poke the interactive toys underneath.</p>
         </div>
 
         <article className="sp-featured">
@@ -240,7 +240,7 @@ export default function Projects({
               <img className="sp-qa-screen" src={asset("qaforge.webp")} srcSet={`${asset("qaforge-960.webp")} 960w, ${asset("qaforge.webp")} 1919w`} sizes="(max-width: 760px) calc(106vw - 47px), (max-width: 1340px) calc(85vw - 109px), 1030px" alt="QAForge dashboard showing a connected repository and streamed audit execution logs" width="1919" height="875" loading="lazy" decoding="async" />
               <span className="sp-stage-visit">Explore project <ArrowUpRight size={18} aria-hidden="true" /></span>
             </a>
-            <div className="sp-toy-bar">
+            <div className="sp-toy-bar" data-reveal="pop">
               <button type="button" className="sp-trace-btn" onClick={runQaAudit}>
                 <Play size={13} aria-hidden="true" /> {qaStep >= 0 ? "Re-run commit audit" : "Simulate commit audit"}
               </button>
@@ -265,7 +265,7 @@ export default function Projects({
           <article className="sp-project">
             <div className="sp-stage-wrap" data-scroll3d="card">
               <a className="sp-stage sp-stage-ragora" data-reveal="wipe" href={projects[1].demo} target="_blank" rel="noopener noreferrer" aria-label="Explore Ragora live demo (opens in a new tab)"><RetrievalSchematic sample={retrievalSamples[sampleIdx]} pulsing={pulsing} /></a>
-              <div className="sp-toy-bar">
+              <div className="sp-toy-bar" data-reveal="pop">
                 <button type="button" className="sp-trace-btn" onClick={cycleSample}>
                   <Play size={13} aria-hidden="true" /> Test another query ({sampleIdx + 1}/{retrievalSamples.length})
                 </button>
@@ -282,7 +282,7 @@ export default function Projects({
                 <img className="sp-bloom-screen" src={asset("bloom.webp")} srcSet={`${asset("bloom-960.webp")} 960w, ${asset("bloom.webp")} 1918w`} sizes="(max-width: 760px) calc(126vw - 55px), (max-width: 1000px) 50vw, 650px" alt="Bloom Events booking website with package selection and event details" width="1918" height="882" loading="lazy" decoding="async" />
                 <span className="sp-stage-visit">Explore project <ArrowUpRight size={18} aria-hidden="true" /></span>
               </a>
-              <div className="sp-toy-bar">
+              <div className="sp-toy-bar" data-reveal="pop">
                 <button
                   type="button"
                   className="sp-trace-btn"
@@ -320,13 +320,20 @@ export default function Projects({
           </article>
         </div>
 
-        <div className="sp-more-work">
+        <div className="sp-more-work" data-scroll3d="float-tilt">
           <div className="sp-more-heading"><h3 data-reveal="rise">More projects</h3><a href="https://github.com/wolfnhk20" target="_blank" rel="noopener noreferrer">More on GitHub <ArrowUpRight size={18} aria-hidden="true" /></a></div>
-          {experiments.map((project) => (
-            <a className="sp-experiment" key={project.name} href={project.href} target="_blank" rel="noopener noreferrer">
-              <span>{project.name}</span><span>{project.description}</span><ArrowUpRight aria-hidden="true" size={22} />
-            </a>
-          ))}
+          <div data-reveal="stagger">
+            {experiments.map((project) => (
+              <a className="sp-experiment" key={project.name} href={project.href} target="_blank" rel="noopener noreferrer">
+                <span>{project.name}</span><span>{project.description}</span><ArrowUpRight aria-hidden="true" size={22} />
+              </a>
+            ))}
+          </div>
+        </div>
+        <div className="curiosity-row">
+          <a className="curiosity-cue" href="#opportunities">
+            Hiring or need a site? Pick your track <ArrowDown size={14} aria-hidden="true" />
+          </a>
         </div>
       </div>
     </section>

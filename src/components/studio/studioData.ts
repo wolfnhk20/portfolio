@@ -70,7 +70,7 @@ export const starterPrompts: Record<AskLens, string[]> = {
     'What do you do outside coding?',
     'Tell me about the CB350RS',
     'What are your engineering opinions?',
-    'How does this RAG AI work?',
+    'How does Riff (your RAG) work?',
   ],
 };
 
@@ -83,9 +83,9 @@ export const fieldNotes: FieldNote[] = [
     readTime: '2 min',
     summary: 'Trace the bytes first. Keep abstractions honest.',
     body: [
-      'I hate black boxes. Whenever I pick up a tool or framework, I trace the path from request in to query planned to response out.',
-      'Working on AI agents made that habit pay off. Demos are easy on Friday afternoon, yet brittle on Monday morning. Reliable agent systems depend on boring backend discipline: strict tenant boundaries, narrow tool contracts, clear logs, and regression tests.',
-      'I try to write code the way a rhythm guitarist plays with a band: locked into the pocket, minimal clutter, leaving room for the next engineer reading the repo.',
+      'I’m allergic to black boxes. Whenever I pick up a tool or framework, I trace the path from request in, to query plan, to response out.',
+      'Working on AI agents made that paranoia pay off. Demos behave wonderfully on Friday afternoon and catch fire on Monday morning. Reliable agent systems depend on boring backend discipline: strict tenant boundaries, narrow tool contracts, clear logs, and regression tests.',
+      'I try to write code the way a rhythm guitarist plays with a band: locked into the pocket, zero ego fills, leaving room for the next engineer reading the repo.',
     ],
     askPrompt: 'How did you handle multi-tenant isolation?',
   },
@@ -111,9 +111,9 @@ export const fieldNotes: FieldNote[] = [
     readTime: '2 min',
     summary: 'Stepping away from screens with music and morning rides.',
     body: [
-      'I spend enough hours staring at terminals, so off-the-clock hobbies need physical feedback. That means blues, rock, and metal on guitar, or taking my black Honda CB350RS out before Pune traffic picks up.',
-      'Running live sound for college stage shows taught me a useful debugging reflex. When a monitor feeds back mid-set, you sweep for the offending frequency and notch that channel instead of muting the venue. Incident triage works the same way.',
-      'Try the Amp button in the dock if you want to hear it: pick Clean, Blues, or Metal and drag across the strings.',
+      'I spend enough hours staring at terminals, so off-the-clock hobbies need real physical feedback. That means blues, rock, and metal on guitar, or taking my black Honda CB350RS out before Pune traffic wakes up and turns every junction into a distributed deadlock.',
+      'Running live sound for college stage shows taught me a useful debugging reflex. When a monitor feeds back mid-set, you sweep for the offending frequency and notch that channel instead of muting the whole venue. Incident triage works the exact same way.',
+      'Try the Amp button in the dock if you want to test it: pick Clean, Blues, or Metal and drag across the strings.',
     ],
     askPrompt: 'Tell me about the CB350RS',
   },
@@ -125,12 +125,13 @@ export const fieldNotes: FieldNote[] = [
     readTime: '1 min',
     summary: 'Four views I will defend over chai.',
     body: [
-      '1. Most "AI bugs" are SQL, auth, or data-modeling bugs. Fix retrieval and schema boundaries before swapping models again.',
-      '2. A personal site does not need 45 npm packages and a giant bundle to introduce an engineer. This portfolio runs on 4 runtime dependencies with Canvas 3D, Web Audio, and Hybrid RAG.',
+      '1. Most "AI bugs" are SQL, auth, or data-modeling bugs wearing a trench coat. Fix retrieval and schema boundaries before swapping models again.',
+      '2. A personal site does not need 45 npm packages and a 2 MB bundle to introduce one engineer. This site runs on 4 runtime dependencies with Canvas 3D, Web Audio, and Hybrid RAG.',
       '3. Hybrid search (vector plus full-text with Reciprocal Rank Fusion) belongs as the default baseline for RAG. Pure embeddings miss exact error codes and identifiers.',
-      '4. A working demo and a clear README beat a long LinkedIn post every time.',
+      '4. A working demo and a clear README beat a chest-thumping LinkedIn post every time.',
+      '5. Calling a wrapper around one prompt an "autonomous agentic platform" should require a municipal permit.',
     ],
-    askPrompt: 'How does this RAG AI work?',
+    askPrompt: 'How does Riff (your RAG) work?',
   },
   {
     id: 'working-with-me',

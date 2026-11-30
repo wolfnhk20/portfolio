@@ -134,7 +134,7 @@ export const knowledgeBase: RagChunk[] = [
     category: 'Life',
     title: 'Guitar, live sound & my CB350RS',
     content:
-      'Outside engineering, I play blues, rock, and metal guitar (rhythm and lead with my college band), run live sound for stage productions, and ride my black Honda CB350RS around Pune. You can also play my browser Guitar Amp right here in the dock.',
+      'Outside engineering, I play blues, rock, and metal guitar (rhythm and lead with my college band), run live sound for stage productions (mostly hunting rogue feedback before the crowd winces), and ride my black Honda CB350RS around Pune before traffic wakes up. You can also play my browser Guitar Amp right here in the dock.',
     keywords: ['guitar', 'music', 'band', 'blues', 'rock', 'metal', 'sound', 'amp', 'bike', 'honda', 'cb350rs', 'cb350', 'ride', 'hobby', 'hobbies', 'free', 'outside'],
     actions: [
       { label: 'Open Guitar Amp', type: 'window', target: 'amp' },
@@ -158,17 +158,17 @@ export const knowledgeBase: RagChunk[] = [
     category: 'Life',
     title: 'How I think about systems',
     content:
-      'I prefer database-level tenant isolation (PostgreSQL RLS over prompt filtering), hybrid vector plus lexical search (RRF), SQL indexing fundamentals, and lean codebases without bloat. This site runs on React, Vite, Canvas 2D, and Web Audio with only four runtime packages.',
+      'I prefer database-level tenant isolation (PostgreSQL RLS over hoping a prompt behaves), hybrid vector plus lexical search (RRF), SQL indexing fundamentals, and lean codebases without bloat. This site runs on React, Vite, Canvas 2D, and Web Audio with only four runtime packages.',
     keywords: ['philosophy', 'think', 'opinion', 'opinions', 'hot', 'take', 'takes', 'different', 'style', 'approach', 'advice'],
     actions: [{ label: 'Read my Field Notes', type: 'window', target: 'notes:hot-takes' }],
   },
   {
     id: 'meta-assistant',
     category: 'Identity',
-    title: 'How my RAG assistant works',
+    title: 'How Riff (my RAG) works',
     content:
-      'I built this assistant with Hybrid RAG: BM25 lexical scoring plus character-trigram semantic matching combined with Reciprocal Rank Fusion and a confidence gate. It sends only the top grounded chunks to my Vercel LLM endpoint (/api/ask) with anti-slop humanizing and strict topic guardrails.',
-    keywords: ['ai', 'llm', 'rag', 'chatgpt', 'bot', 'how', 'work', 'real', 'fake', 'gemini', 'groq', 'proxy', 'guardrail', 'humanize'],
+      'I named my portfolio assistant Riff and built it with Hybrid RAG: BM25 lexical scoring plus character-trigram semantic matching combined with Reciprocal Rank Fusion and a confidence gate. It sends only the top grounded chunks to my Vercel LLM endpoint (/api/ask) with anti-slop humanizing and strict guardrails.',
+    keywords: ['riff', 'ai', 'llm', 'rag', 'chatgpt', 'bot', 'how', 'work', 'real', 'fake', 'gemini', 'groq', 'proxy', 'guardrail', 'humanize'],
     actions: [{ label: 'Try Ragora schematic', type: 'scroll', target: '#projects' }],
   },
 ];
